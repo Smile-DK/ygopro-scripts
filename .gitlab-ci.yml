@@ -25,5 +25,6 @@ upload_to_minio:
     - linux
   script:
     - aws s3 --endpoint=https://minio.moenext.com:9000 sync --delete dist/ s3://mycard/koishipro/script-zip
+    - python3 .ci/notify-cdn.py koishipro/script-zip
   only:
     - master
